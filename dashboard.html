@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Educação Brasil</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-label">Educação Brasil</span>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Início</a>
+        <a href="dashboard.html" class="button button-primary">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom: 1.5rem;">
+      <div class="container">
+        <span class="eyebrow">Dashboard Educacional</span>
+        <h1 style="margin: 0; font-size: clamp(2.5rem, 4vw, 3.5rem);">Explore os principais indicadores da educação básica do Brasil</h1>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom: 3rem;">
+      <div class="filter-row">
+        <div class="filter-group">
+          <label for="yearSelect">Ano</label>
+          <select id="yearSelect" class="select-field"></select>
+        </div>
+        <div class="filter-group">
+          <label for="regionSelect">Região</label>
+          <select id="regionSelect" class="select-field"></select>
+        </div>
+        <div class="filter-group">
+          <label for="stateSelect">Estado</label>
+          <select id="stateSelect" class="select-field"></select>
+        </div>
+        <div class="filter-group">
+          <label for="citySelect">Cidade</label>
+          <select id="citySelect" class="select-field"></select>
+        </div>
+      </div>
+
+      <div class="dashboard-summary">
+        <div class="summary-card">
+          <small>Nota IDEB 2021</small>
+          <h3 id="idebValue">4.9</h3>
+        </div>
+        <div class="summary-card">
+          <small>Taxa de Evasão Escolar</small>
+          <h3 id="evasionValue">17,8%</h3>
+        </div>
+        <div class="summary-card">
+          <small>Escolas com Acesso à Internet</small>
+          <h3 id="internetValue">62,4%</h3>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Acesso à internet nas Escolas (%)</h3>
+          <canvas id="internetChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Taxa de Evasão Escolar (%)</h3>
+          <canvas id="evasionChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-horizontal" style="margin-top: 1.5rem;">
+        <div class="chart-card">
+          <h3>Infraestrutura Escolar (%)</h3>
+          <canvas id="infraChart"></canvas>
+        </div>
+      </div>
+
+      <div class="table-card" style="margin-top: 1.5rem;">
+        <h3 class="dashboard-card-title">Detalhes Gerais</h3>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;">
+          <div class="summary-card" style="padding: 1rem; box-shadow: none; background: #ffffff;">
+            <small>Escolas com Biblioteca</small>
+            <h3 id="libraryValue">35,1%</h3>
+          </div>
+          <div class="summary-card" style="padding: 1rem; box-shadow: none; background: #ffffff;">
+            <small>Escolas com Quadra</small>
+            <h3 id="sportsValue">20,5%</h3>
+          </div>
+          <div class="summary-card" style="padding: 1rem; box-shadow: none; background: #ffffff;">
+            <small>Escolas com Banheiro</small>
+            <h3 id="bathroomValue">80,4%</h3>
+          </div>
+          <div class="summary-card" style="padding: 1rem; box-shadow: none; background: #ffffff; grid-column: 1 / span 2;">
+            <small>Escolas com Lab. de Informática</small>
+            <h3 id="labValue">10,9%</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Educação Brasil</p>
+        <p class="footer-copy">2025 Educação Brasil. Todos os direitos reservados.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="footer-contact">
+        <span>Contato</span>
+        <a href="mailto:email@email.com">email@email.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
